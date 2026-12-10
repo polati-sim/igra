@@ -181,7 +181,7 @@
       <img class="star" src="assets/star.webp" alt="">
     </div>
     <div class="bctl" id="bctl">
-      <div class="lbl">Размер</div><input type="range" id="bsize" min="50" max="160" value="100">
+      <div class="lbl">Размер</div><input type="range" id="bsize" min="50" max="150" value="100">
       <div id="brotWrap"><div class="lbl">Наклон</div><input type="range" id="brot" min="-30" max="30" value="0"></div>
       <div class="row"><button id="bCancel">Отмена</button><button id="bOk" class="ok">Повесить</button></div>
     </div>
@@ -555,7 +555,7 @@
       $("bOk").textContent = isB ? "Повесить" : "Поставить";
     }
     const row = isB
-      ? { id: "preview", cat: c, kind: pick.kind, x: Math.min(1.6, Math.max(-0.6, x)), y: Math.min(1.0, Math.max(-0.05, y)), x2: +$("bsize").value / 100, y2: +$("brot").value / 90 }
+      ? { id: "preview", cat: c, kind: pick.kind, x: Math.min(1.48, Math.max(-0.48, x)), y: Math.min(1.0, Math.max(-0.05, y)), x2: +$("bsize").value / 100, y2: +$("brot").value / 90 }
       : { id: "preview", cat: c, kind: pick.kind, x: Math.min(1.15, Math.max(-0.15, x)), y: y >= 0.8 ? Math.min(0.995, y) : 0.88, x2: +$("bsize").value / 100 };
     if (!bPrev) { bPrev = P.makeItem(row); bPrev.classList.add("preview"); stageEl().appendChild(bPrev); $("bctl").classList.add("on"); hint(); Snd.s("swoosh"); }
     bPrev._row = row; P.placeItem(bPrev, row, stageEl().clientWidth, stageEl().clientHeight);
